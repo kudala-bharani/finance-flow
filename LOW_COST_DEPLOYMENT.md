@@ -116,8 +116,8 @@ chmod +x /usr/local/bin/docker-compose
 
 ```bash
 # Clone repository
-git clone https://github.com/your-username/Finanace-Flow-Updated.git
-cd Finanace-Flow-Updated
+git clone https://github.com/your-username/finance-flow.git
+cd finance-flow
 
 # Set up environment
 cp env.production .env
@@ -251,8 +251,8 @@ railway up
 
 ```bash
 # On your local machine
-git clone https://github.com/your-username/Finanace-Flow-Updated.git
-cd Finanace-Flow-Updated
+git clone https://github.com/your-username/finance-flow.git
+cd finance-flow
 
 # On your droplet
 docker-compose -f docker-compose.single-server.yml up -d

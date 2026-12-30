@@ -117,7 +117,7 @@ export const Sidebar = ({
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     // Add more keys if needed
-    window.location.href = "/"; // Redirect to home page
+    window.location.href = import.meta.env.BASE_URL; // Redirect to home page
   };
   return (
     <TooltipProvider>

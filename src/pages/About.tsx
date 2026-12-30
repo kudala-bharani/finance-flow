@@ -88,7 +88,7 @@ export default function AboutPage() {
             {/* Right - Profile Card */}
             <div className="flex min-w-0 justify-center [&>div]:max-w-full [&>div>div]:max-w-full">
               <TiltImage
-                src="/screenshots/creator/hero.jpg"
+                src={import.meta.env.BASE_URL + "screenshots/creator/hero.jpg"}
                 alt="Bharani Kudala"
                 width={320}
               />

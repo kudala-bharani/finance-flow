@@ -81,7 +81,7 @@ If you prefer external databases:
    ```bash
    # Edit .do/app-simple.yaml
    # Replace 'your-username' with your GitHub username
-   # Replace 'Finanace-Flow-Updated' with your repository name
+   # Replace 'finance-flow' with your repository name
    ```
 
 2. **Set Environment Variables:**
@@ -213,8 +213,8 @@ chmod +x /usr/local/bin/docker-compose
 
 ```bash
 # Clone repository
-git clone https://github.com/your-username/Finanace-Flow-Updated.git
-cd Finanace-Flow-Updated
+git clone https://github.com/your-username/finance-flow.git
+cd finance-flow
 
 # Set up environment
 cp env.production .env

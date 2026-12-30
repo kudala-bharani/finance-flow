@@ -48,7 +48,7 @@ deploy_to_render() {
     echo "2. Sign up/Login with GitHub"
     echo "3. Click 'New +' → 'Web Service'"
     echo "4. Connect your GitHub repository"
-    echo "5. Select 'Finanace-Flow-Updated' repository"
+    echo "5. Select 'finance-flow' repository"
     echo "6. Configure the backend service:"
     echo "   - Name: finance-flow-backend"
     echo "   - Root Directory: backend"

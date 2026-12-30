@@ -1,5 +1,7 @@
 # 💰 Finance Flow
 
+[Open the live demo](https://finance-flow-frontend-o34t.onrender.com/)
+
 A modern, full-stack personal finance management application built with React, TypeScript, and Node.js. Track your income, expenses, budget goals, and savings with an intuitive and beautiful interface.
 
 ![Finance Flow Dashboard](public/screenshots/dashboard/Screenshot%202025-07-13%20012510.png)
@@ -108,8 +110,8 @@ Before you begin, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
-cd Finanace-Flow-main
+git clone https://github.com/kudala-bharani/finance-flow.git
+cd finance-flow
 ```
 
 ### 2. Install Frontend Dependencies
@@ -262,7 +264,7 @@ All of the above are configurable in `Settings → Currency`.
 ## 🏗️ Project Structure
 
 ```
-Finanace-Flow-main/
+finance-flow/
 ├── src/                    # Frontend source code
 │   ├── components/         # React components
 │   ├── pages/             # Page components
@@ -365,7 +367,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 If you encounter any issues or have questions:
 
-1. Check the [Issues](https://github.com/your-username/Finanace-Flow/issues) page
+1. Check the [Issues](https://github.com/kudala-bharani/finance-flow/issues) page
 2. Create a new issue with detailed information
 3. Contact the development team
 

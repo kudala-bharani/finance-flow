@@ -115,7 +115,7 @@ You'll need a production PostgreSQL database:
 
 Once deployed:
 
-- **Frontend**: `https://yourusername.github.io/Finanace-Flow-Updated/`
+- **Frontend**: `https://yourusername.github.io/finance-flow/`
 - **Backend**: `https://your-api.railway.app` (or your chosen service)
 
 ## 🐛 Troubleshooting
@@ -154,4 +154,4 @@ After deployment, you can use these credentials to test:
 
 ---
 
-**Need help?** Check the [Issues](https://github.com/yourusername/Finanace-Flow-Updated/issues) page or create a new issue!
+**Need help?** Check the [Issues](https://github.com/kudala-bharani/finance-flow/issues) page or create a new issue!

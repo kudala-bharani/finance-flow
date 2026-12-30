@@ -33,12 +33,12 @@ export const useNotifications = () => {
       if (percentage >= 90 && percentage < 100) {
         new Notification(`Budget Alert: ${goal.category}`, {
           body: `You've spent ${percentage.toFixed(0)}% of your ${goal.category} budget`,
-          icon: '/favicon.ico'
+          icon: import.meta.env.BASE_URL + "favicon.ico"
         });
       } else if (percentage >= 100) {
         new Notification(`Budget Exceeded: ${goal.category}`, {
           body: `You've exceeded your ${goal.category} budget by ${(percentage - 100).toFixed(0)}%`,
-          icon: '/favicon.ico'
+          icon: import.meta.env.BASE_URL + "favicon.ico"
         });
       }
     });

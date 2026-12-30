@@ -30,49 +30,49 @@ const features = [
     icon: <LayoutDashboard className="w-8 h-8 text-emerald-500" />,
     title: "Unified Dashboard",
     desc: "Get a complete overview of your finances, recent activity, and quick actions in one place.",
-    screenshot: "/screenshots/dashboard/Screenshot 2025-07-13 012510.png",
+    screenshot: "screenshots/dashboard/Screenshot 2025-07-13 012510.png",
     color: "emerald",
   },
   {
     icon: <CreditCard className="w-8 h-8 text-purple-500" />,
     title: "Account Management",
     desc: "Manage multiple bank accounts, credit cards, and investment accounts in one centralized location.",
-    screenshot: "/screenshots/accounts/Screenshot 2025-07-13 012547.png",
+    screenshot: "screenshots/accounts/Screenshot 2025-07-13 012547.png",
     color: "purple",
   },
   {
     icon: <TrendingUp className="w-8 h-8 text-emerald-500" />,
     title: "Income Tracking",
     desc: "Easily add, categorize, and analyze your income sources with detailed insights.",
-    screenshot: "/screenshots/income/Screenshot 2025-07-13 012631.png",
+    screenshot: "screenshots/income/Screenshot 2025-07-13 012631.png",
     color: "emerald",
   },
   {
     icon: <TrendingDown className="w-8 h-8 text-red-500" />,
     title: "Expense Tracking",
     desc: "Track expenses, set categories, and control your spending with smart categorization.",
-    screenshot: "/screenshots/expenses/Screenshot 2025-07-13 012652.png",
+    screenshot: "screenshots/expenses/Screenshot 2025-07-13 012652.png",
     color: "red",
   },
   {
     icon: <BarChart2 className="w-8 h-8 text-indigo-500" />,
     title: "Advanced Analytics",
     desc: "Visualize your financial trends with beautiful charts and actionable insights.",
-    screenshot: "/screenshots/analytics/Screenshot 2025-07-13 012733.png",
+    screenshot: "screenshots/analytics/Screenshot 2025-07-13 012733.png",
     color: "indigo",
   },
   {
     icon: <Users className="w-8 h-8 text-blue-500" />,
     title: "Friend Transactions",
     desc: "Split bills, track debts, and settle up with friends easily and securely.",
-    screenshot: "/screenshots/friends/Screenshot 2025-07-13 012755.png",
+    screenshot: "screenshots/friends/Screenshot 2025-07-13 012755.png",
     color: "blue",
   },
   {
     icon: <PiggyBank className="w-8 h-8 text-pink-500" />,
     title: "Budget & Savings Goals",
     desc: "Set budgets, create savings goals, and watch your progress with visual tracking.",
-    screenshot: "/screenshots/budget/Screenshot 2025-07-13 012826.png",
+    screenshot: "screenshots/budget/Screenshot 2025-07-13 012826.png",
     color: "pink",
   },
 ];
@@ -172,7 +172,7 @@ function FeaturePreview({ feature }: { feature: (typeof features)[number] }) {
         {/* Actual screenshot */}
         <div className="aspect-video rounded-xl overflow-hidden border border-white/20">
           <img
-            src={feature.screenshot}
+            src={import.meta.env.BASE_URL + feature.screenshot}
             alt={`${feature.title} screenshot`}
             className="w-full h-full object-cover rounded-xl"
             onError={(e) => {
@@ -282,7 +282,7 @@ export default function HomePage() {
               <div className="relative z-10 p-2 sm:p-8">
                 <div className="aspect-square flex items-center justify-center overflow-hidden">
                   <img
-                    src="/screenshots/hero/Revenue-pana.png"
+                    src={import.meta.env.BASE_URL + "screenshots/hero/Revenue-pana.png"}
                     alt="FinanceFlow Hero Illustration"
                     className="w-full h-full object-contain p-4"
                     style={{
