@@ -1,383 +1,106 @@
-# 💰 Finance Flow
+# FinanceFlow
 
-[Open the live demo](https://finance-flow-frontend-o34t.onrender.com/)
+Track income and expenses, set a monthly limit for each category, and see how much you have left. FinanceFlow also keeps track of account balances, savings goals, and money you owe friends or expect back.
 
-A modern, full-stack personal finance management application built with React, TypeScript, and Node.js. Track your income, expenses, budget goals, and savings with an intuitive and beautiful interface.
+**[Open the live demo](https://finance-flow-frontend-o34t.onrender.com/)** · [Try a budget](#try-a-transport-budget) · [Run locally](#run-locally) · [Architecture](#how-an-expense-changes-a-budget)
 
-![Finance Flow Dashboard](public/screenshots/dashboard/Screenshot%202025-07-13%20012510.png)
+![A tour of the FinanceFlow dashboard, account manager, and income tracker](docs/preview.webp)
 
-## ✨ Features
+**Screenshots** · [Dashboard](public/screenshots/dashboard/Screenshot%202025-07-13%20012510.png) · [Expenses](public/screenshots/expenses/Screenshot%202025-07-13%20012652.png) · [Budget goals](public/screenshots/budget/Screenshot%202025-07-13%20012826.png) · [Analytics](public/screenshots/analytics/Screenshot%202025-07-13%20012733.png)
 
-### 📊 Dashboard & Analytics
+## Try a transport budget
 
-- **Real-time Overview**: Get instant insights into your financial health
-- **Interactive Charts**: Visualize spending patterns and income trends
-- **Smart Analytics**: AI-powered financial insights and recommendations
-- **Customizable Widgets**: Arrange your dashboard to match your preferences
+Use a fresh account and fictional data. These numbers assume the default currency of USD.
 
-### 💳 Account Management
+1. Under **Budget Goals → Set Budget**, choose **Transport** and enter `100`.
+2. Under **Expenses → Add Expense**, record a `Train pass` for `25`. Choose **Transport** and a date in the middle of this month.
+3. Return to **Budget Goals**. The card should show **25.0%** and **$75.00 left**.
+4. Edit the expense to `110` and return to the budget. The warning should say **Over budget by $10.00**. Refresh the page to check that the edit persisted.
 
-- **Multi-Account Support**: Manage checking, savings, credit cards, and cash
-- **Balance Tracking**: Real-time balance updates across all accounts
-- **Account Categories**: Organize accounts by type and purpose
-- **Transaction History**: Detailed logs of all financial activities
+To inspect the underlying entries, choose **Settings → Export Data** and download JSON or CSV.
 
-### 💸 Expense Tracking
+## How an expense changes a budget
 
-- **Smart Categorization**: Automatic expense categorization
-- **Receipt Upload**: Store and organize digital receipts
-- **Recurring Expenses**: Set up automatic recurring expense tracking
-- **Expense Analytics**: Detailed breakdown of spending patterns
+```mermaid
+flowchart LR
+    expenses["Expense form"] --> data["React data hook"]
+    data <-->|JSON| api["Express API"]
+    api <-->|Prisma| db[(PostgreSQL)]
+    data -->|Expenses and goals| budget["Monthly budget cards"]
+    data --> charts["Spending charts"]
+```
 
-### 💰 Income Management
+The [React app](src/App.tsx) sends the expense to `POST /expenses` through a [TypeScript client](src/lib/api.ts). [Express](backend/index.mjs) checks the bearer token and saves the entry with the user’s ID. The [Prisma schema](backend/prisma/schema.prisma) stores expenses and budget goals separately.
 
-- **Multiple Income Sources**: Track salary, freelance, investments, and more
-- **Income Categories**: Organize different types of income
-- **Income Trends**: Analyze income patterns over time
-- **Tax Preparation**: Export income data for tax purposes
+**Keeping totals current.** After an expense changes, [useFinanceData](src/hooks/useFinanceData.ts) fetches the expense list again. [Budget Goals](src/components/BudgetGoals.tsx) sums the entries matching each goal’s category, month, and year. If you move a train pass to another category, both totals reflect the edit. This costs an extra request, and the browser scans the expense history once per goal.
 
-### 🎯 Budget Goals
+**Currency previews.** [Settings](src/pages/Settings.tsx) saves currency preferences in the browser. Under **Currency & Conversion**, enable conversion and hover over an amount to preview USD in INR or vice versa. The [Money component](src/components/Money.tsx) changes only the symbol for other pairs or when the rate is unavailable. Stored amounts stay the same.
 
-- **Smart Budgeting**: Set realistic budget goals by category
-- **Progress Tracking**: Visual progress indicators for each goal
-- **Monthly/Yearly Goals**: Flexible time-based budgeting
-- **Overspending Alerts**: Get notified when approaching budget limits
+## Run locally
 
-### 🏦 Savings Goals
-
-- **Goal Setting**: Create and track multiple savings goals
-- **Progress Visualization**: See your progress towards each goal
-- **Target Dates**: Set deadlines for achieving your goals
-- **Motivational Tracking**: Celebrate milestones along the way
-
-### 👥 Friend Transactions
-
-- **Split Expenses**: Easily split bills with friends and family
-- **IOU Tracking**: Keep track of money owed and owed to you
-- **Payment Status**: Mark transactions as completed
-- **Friend Management**: Organize transactions by person
-
-### 💱 Smart Currency & Hover Conversion
-
-- **Hover-to-convert**: Move your cursor over any monetary value to instantly preview it in your chosen target currency.
-- **Sitewide currency**: Set the default currency for the entire app based on your preference.
-- **Conversion toggle**: Turn the on-hover conversion behavior on or off anytime.
-- **Target currency**: Pick which currency is shown on hover when conversion is enabled.
-- **Managed in Settings**: Go to `Settings → Currency` to configure preferences; they persist locally per device.
-
-## 🛠️ Tech Stack
-
-### Frontend
-
-- **React 18** - Modern UI library
-- **TypeScript** - Type-safe development
-- **Vite** - Fast build tool and dev server
-- **Tailwind CSS** - Utility-first CSS framework
-- **shadcn/ui** - Beautiful, accessible components
-- **React Router** - Client-side routing
-- **React Hook Form** - Form management
-- **Recharts** - Data visualization
-- **ApexCharts** - Advanced charting
-
-### Backend
-
-- **Node.js** - JavaScript runtime
-- **Express.js** - Web application framework
-- **Prisma** - Modern database ORM
-- **PostgreSQL** - Reliable relational database
-- **JWT** - Authentication and authorization
-- **bcryptjs** - Password hashing
-- **Nodemailer** - Email functionality
-
-### Development Tools
-
-- **ESLint** - Code linting
-- **Prettier** - Code formatting
-- **TypeScript** - Type checking
-- **Vite** - Development server
-
-## 📋 Prerequisites
-
-Before you begin, ensure you have the following installed:
-
-- **Node.js** (v18 or higher)
-- **npm** (comes with Node.js)
-- **PostgreSQL** (v14 or higher)
-- **Git** (for cloning the repository)
-
-## 🚀 Installation Guide
-
-### 1. Clone the Repository
+Use Git, Node.js 22 with npm, and a running [PostgreSQL](https://www.postgresql.org/download/) server (14 or later).
 
 ```bash
-git clone https://github.com/kudala-bharani/finance-flow.git
+git clone --depth 1 https://github.com/kudala-bharani/finance-flow.git
 cd finance-flow
-```
-
-### 2. Install Frontend Dependencies
-
-```bash
-npm install
-```
-
-### 3. Install Backend Dependencies
-
-```bash
+npm ci
 cd backend
-npm install
+npm ci
 ```
 
-### 4. Set Up PostgreSQL Database
-
-#### On Ubuntu/Debian:
+Create an empty local database owned by your development role. If you need both, run these commands as a PostgreSQL administrator.
 
 ```bash
-sudo apt-get update
-sudo apt-get install postgresql postgresql-contrib
-sudo service postgresql start
+createuser --pwprompt financeflow
+createdb --owner=financeflow financeflow
 ```
 
-#### On macOS (using Homebrew):
+Create `backend/.env` with the following values. Replace `PASSWORD` with the URL-encoded database password and `RANDOM_SECRET` with a private random string. Only the contact form needs `CONTACT_EMAIL_USER` and `CONTACT_EMAIL_PASS`.
 
-```bash
-brew install postgresql
-brew services start postgresql
+```dotenv
+DATABASE_URL="postgresql://financeflow:PASSWORD@localhost:5432/financeflow"
+JWT_SECRET="RANDOM_SECRET"
 ```
 
-#### On Windows:
-
-Download and install PostgreSQL from the [official website](https://www.postgresql.org/download/windows/)
-
-### 5. Create Database and User
+From `backend/`, generate the Prisma client, apply the schema to the empty database, and start the API.
 
 ```bash
-# Connect to PostgreSQL as superuser
-sudo -u postgres psql
-
-# Create database and user
-CREATE DATABASE financeflow;
-CREATE USER financeflow WITH PASSWORD 'financeflow123';
-GRANT ALL PRIVILEGES ON DATABASE financeflow TO financeflow;
-GRANT ALL ON SCHEMA public TO financeflow;
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO financeflow;
-GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO financeflow;
-
-# Exit PostgreSQL
-\q
-```
-
-### 6. Configure Environment Variables
-
-Create a `.env` file in the `backend` directory:
-
-```bash
-cd backend
-echo 'DATABASE_URL="postgresql://financeflow:financeflow123@localhost:5432/financeflow"' > .env
-echo 'JWT_SECRET="your-super-secret-jwt-key-change-in-production"' >> .env
-echo 'CONTACT_EMAIL_USER="your-email@gmail.com"' >> .env
-echo 'CONTACT_EMAIL_PASS="your-app-password"' >> .env
-```
-
-### 7. Set Up Database Schema
-
-```bash
-# Generate Prisma client
-npx prisma generate
-
-# Push schema to database
-npx prisma db push
-```
-
-### 8. Seed Sample Data (Optional)
-
-```bash
-# Create a sample user and populate with data
-node seed-iron-man-data.js
-```
-
-## 🏃‍♂️ Running the Application
-
-### Start the Backend Server
-
-```bash
-cd backend
+npm run build
+npm run db:push
 npm run dev
 ```
 
-The backend will be available at `http://localhost:4000`
+Check the terminal for a successful database connection. The [API status page](http://localhost:4000/) can respond even when PostgreSQL is unavailable.
 
-### Start the Frontend Development Server
+In a second terminal at the repository root, run `npm run dev`. Open [http://localhost:5173](http://localhost:5173) or the URL Vite prints and sign up. If the API runs elsewhere, set `VITE_API_URL` in a root `.env.local` using [.env.example](.env.example) and restart Vite.
 
-```bash
-# In a new terminal, from the project root
-npm run dev
-```
+### Optional sample history
 
-The frontend will be available at `http://localhost:5173` (or the next available port like 8080, 8081, 8082, etc.)
+> [!WARNING]
+> The [seed script](backend/seed-iron-man-data.js) **deletes and replaces financial records for user ID 1**. Use it only with a disposable local database. It expects that account to exist already.
 
-## 👤 Sample Login Credentials
+For historical charts, sign up as the first user in a fresh database. Run `npm run db:seed` in `backend/` and refresh. The sample transactions cover February through July 2025, so current-month cards may be empty.
 
-For testing purposes, you can use these sample credentials:
+## Development and deployment
 
-- **Email**: `tony@stark.com`
-- **Password**: `password123`
+| Directory | Command | What it does |
+| --- | --- | --- |
+| Project root | `npm run lint` | Run ESLint |
+| Project root | `npm run build` | Build the frontend into `dist/` |
+| Project root | `npm run preview` | Serve the frontend build locally |
+| `backend/` | `npx prisma studio` | Inspect local records |
+| `backend/` | `npm start` | Start the Express server |
 
-> **Note**: This account comes with 6 months of sample financial data including:
->
-> - 11 different accounts (checking, savings, credit cards, cash)
-> - 31 expense entries across various categories
-> - 13 income entries from multiple sources
-> - Budget goals and savings goals
-> - Friend transactions
+Deploy the API with PostgreSQL and the server environment variables above. Set `VITE_API_URL` to the public API URL **before** building the frontend. Serve `dist/` with a fallback to `index.html` for client-side routes.
 
-## 📱 Usage
+[GitHub Pages guide](DEPLOYMENT.md) · [DigitalOcean guide](DIGITAL_OCEAN_DEPLOYMENT.md) · [Render configuration](render.yaml)
 
-### Getting Started
+## Contributing
 
-1. **Sign Up/Login**: Create a new account or log in with existing credentials
-2. **Add Accounts**: Set up your bank accounts, credit cards, and cash accounts
-3. **Track Income**: Record your income sources and amounts
-4. **Log Expenses**: Add your daily expenses with categories
-5. **Set Budget Goals**: Create monthly budget targets for different categories
-6. **Create Savings Goals**: Set financial goals with target amounts and dates
-7. **Manage Friends**: Track money owed to and from friends
+[Search the issues](https://github.com/kudala-bharani/finance-flow/issues) or [report a bug](https://github.com/kudala-bharani/finance-flow/issues/new) with steps and sample values. Omit private financial details. For a code change, fork the project, work on a branch, and open a pull request describing what you checked.
 
-### Currency Preferences
+Built with [Vite](https://vitejs.dev/), [shadcn/ui](https://ui.shadcn.com/), [Tailwind CSS](https://tailwindcss.com/), and [Prisma](https://www.prisma.io/).
 
-- **Preferred Currency**: Controls the currency shown across the entire UI.
-- **Enable Hover Conversion**: When enabled, hovering a money value shows it in the target currency.
-- **Target Currency**: The currency used for the on-hover preview.
+## License
 
-All of the above are configurable in `Settings → Currency`.
-
-### Key Features
-
-- **Dashboard**: Get an overview of your financial health
-- **Analytics**: View detailed charts and insights
-- **Accounts**: Manage all your financial accounts
-- **Expenses**: Track and categorize your spending
-- **Income**: Record and analyze your income sources
-- **Budget Goals**: Set and monitor budget targets
-- **Savings Goals**: Track progress towards financial goals
-- **Friends**: Manage shared expenses and IOUs
-
-## 🏗️ Project Structure
-
-```
-finance-flow/
-├── src/                    # Frontend source code
-│   ├── components/         # React components
-│   ├── pages/             # Page components
-│   ├── hooks/             # Custom React hooks
-│   ├── lib/               # Utility functions and API
-│   └── ui/                # shadcn/ui components
-├── backend/               # Backend source code
-│   ├── prisma/            # Database schema and migrations
-│   ├── index.mjs          # Main server file
-│   └── seed-iron-man-data.js  # Sample data seeder
-├── public/                # Static assets
-└── package.json           # Frontend dependencies
-```
-
-## 🔧 Development
-
-### Available Scripts
-
-#### Frontend
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-
-#### Backend
-
-- `npm run dev` - Start development server
-
-### Database Management
-
-```bash
-# Generate Prisma client after schema changes
-npx prisma generate
-
-# Push schema changes to database
-npx prisma db push
-
-# Open Prisma Studio (database GUI)
-npx prisma studio
-
-# Reset database (WARNING: deletes all data)
-npx prisma db push --force-reset
-```
-
-## 🚀 Deployment
-
-### Frontend Deployment
-
-The frontend can be deployed to any static hosting service:
-
-1. **Build the application**:
-
-   ```bash
-   npm run build
-   ```
-
-2. **Deploy the `dist` folder** to your preferred hosting service:
-   - Vercel
-   - Netlify
-   - GitHub Pages
-   - AWS S3
-
-### Backend Deployment
-
-The backend can be deployed to various platforms:
-
-1. **Heroku**:
-
-   ```bash
-   heroku create
-   heroku addons:create heroku-postgresql
-   git push heroku main
-   ```
-
-2. **Railway**:
-
-   - Connect your GitHub repository
-   - Add PostgreSQL database
-   - Deploy automatically
-
-3. **DigitalOcean App Platform**:
-   - Connect your repository
-   - Configure environment variables
-   - Deploy with one click
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🆘 Support
-
-If you encounter any issues or have questions:
-
-1. Check the [Issues](https://github.com/kudala-bharani/finance-flow/issues) page
-2. Create a new issue with detailed information
-3. Contact the development team
-
-## 🙏 Acknowledgments
-
-- [shadcn/ui](https://ui.shadcn.com/) for beautiful components
-- [Tailwind CSS](https://tailwindcss.com/) for styling
-- [Prisma](https://www.prisma.io/) for database management
-- [Vite](https://vitejs.dev/) for fast development
-
----
-
-**Made with ❤️ for better financial management**
+The original README listed MIT. The repository has no top-level license file, and [the backend package](backend/package.json) lists ISC.
